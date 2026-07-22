@@ -85,12 +85,7 @@ class RuntimeConstants {
     static [string] $TrueText  = 'True'
     static [string] $FalseText = 'False'
 
-    ###############################################################
-    # Exit Codes
-    ###############################################################
-
-[ExitCode]::Success
-[ExitCode]::ValidationFailed
+    
 
     ###############################################################
     # Constructor
