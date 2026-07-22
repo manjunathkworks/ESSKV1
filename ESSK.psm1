@@ -107,6 +107,12 @@ Import-InternalScript 'generator/utils/ReflectionUtility.ps1'
 
 Import-InternalScript 'generator/bootstrap/Bootstrapper.ps1'
 
+#==============================================================================
+# Validators
+#==============================================================================
+
+Import-InternalScript 'generator/validators/ValidatorBase.ps1'
+
 #endregion
 
 
