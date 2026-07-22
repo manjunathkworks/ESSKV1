@@ -117,6 +117,12 @@ Import-InternalScript 'generator/validators/ProfileValidator.ps1'
 Import-InternalScript 'generator/validators/TemplateValidator.ps1'
 
 
+#==============================================================================
+# Log
+#==============================================================================
+
+Import-InternalScript 'generator/logging/LogLevel.ps1'
+
 #endregion
 
 
