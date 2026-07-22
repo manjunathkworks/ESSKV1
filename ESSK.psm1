@@ -128,6 +128,11 @@ Import-InternalScript 'generator/logging/ConsoleLogger.ps1'
 Import-InternalScript 'generator/logging/FileLogger.ps1'
 
 
+#==============================================================================
+# Pipeline
+#==============================================================================
+
+Import-InternalScript 'generator/pipeline/PipelineContext.ps1'
 #endregion
 
 
