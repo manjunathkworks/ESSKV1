@@ -89,11 +89,8 @@ class RuntimeConstants {
     # Exit Codes
     ###############################################################
 
-    static [int] $Success          = 0
-    static [int] $GeneralFailure   = 1
-    static [int] $ValidationFailed = 2
-    static [int] $ConfigurationError = 3
-    static [int] $InternalError    = 99
+[ExitCode]::Success
+[ExitCode]::ValidationFailed
 
     ###############################################################
     # Constructor
