@@ -1,50 +1,73 @@
-Set-StrictMode -Version 3.0
 
+
+using namespace System.Collections.Generic
+Set-StrictMode -Version 3.0
 class OperationResult {
 
-    [bool] $Success
+    [bool] $Succeeded
+
     [string] $Message
-    [System.Exception] $Exception
 
-    hidden OperationResult(
-        [bool] $success,
-        [string] $message,
-        [System.Exception] $exception
+    [List[ErrorInfo]] $Errors
+
+    [List[ValidationIssue]] $ValidationIssues
+
+    [datetime] $Timestamp
+
+    OperationResult() {
+        $this.Succeeded = $true
+        $this.Message = ""
+        $this.Errors = [List[ErrorInfo]]::new()
+        $this.ValidationIssues = [List[ValidationIssue]]::new()
+        $this.Timestamp = [datetime]::UtcNow
+    }
+
+    OperationResult(
+        [bool] $succeeded,
+        [string] $message
     ) {
-        $this.Success = $success
+        $this.Succeeded = $succeeded
         $this.Message = $message
-        $this.Exception = $exception
+        $this.Errors = [List[ErrorInfo]]::new()
+        $this.ValidationIssues = [List[ValidationIssue]]::new()
+        $this.Timestamp = [datetime]::UtcNow
     }
 
-    static [OperationResult] Success() {
-        return [OperationResult]::new($true, [string]::Empty, $null)
-    }
-
-    static [OperationResult] Success([string] $message) {
-        return [OperationResult]::new($true, $message, $null)
-    }
-
-    static [OperationResult] Failure([string] $message) {
-        return [OperationResult]::new($false, $message, $null)
-    }
-
-    static [OperationResult] Failure(
-        [string] $message,
-        [System.Exception] $exception
+    [void] AddError(
+        [ErrorInfo] $error
     ) {
-        return [OperationResult]::new($false, $message, $exception)
+        if ($null -ne $error) {
+            $this.Errors.Add($error)
+            $this.Succeeded = $false
+        }
+    }
+
+    [void] AddValidationIssue(
+        [ValidationIssue] $issue
+    ) {
+        if ($null -ne $issue) {
+            $this.ValidationIssues.Add($issue)
+
+            if ($issue.IsError()) {
+                $this.Succeeded = $false
+            }
+        }
+    }
+
+    [bool] HasErrors() {
+        return $this.Errors.Count -gt 0
+    }
+
+    [bool] HasValidationIssues() {
+        return $this.ValidationIssues.Count -gt 0
     }
 
     [string] ToString() {
-
-        if ($this.Success) {
-            return "Success"
-        }
-
-        if ([string]::IsNullOrWhiteSpace($this.Message)) {
-            return "Failure"
-        }
-
-        return "Failure : $($this.Message)"
+        return "[{0:u}] Success={1}, Errors={2}, ValidationIssues={3}, Message='{4}'" -f `
+            $this.Timestamp,
+            $this.Succeeded,
+            $this.Errors.Count,
+            $this.ValidationIssues.Count,
+            $this.Message
     }
 }
