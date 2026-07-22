@@ -113,7 +113,8 @@ Import-InternalScript 'generator/bootstrap/Bootstrapper.ps1'
 
 Import-InternalScript 'generator/validators/ValidatorBase.ps1'
 Import-InternalScript 'generator/validators/ManifestValidator.ps1'
-
+Import-InternalScript 'generator/validators/ProfileValidator.ps1'
+Import-InternalScript 'generator/validators/TemplateValidator.ps1'
 
 
 #endregion
