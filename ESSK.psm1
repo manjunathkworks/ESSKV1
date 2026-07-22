@@ -133,6 +133,8 @@ Import-InternalScript 'generator/logging/FileLogger.ps1'
 #==============================================================================
 
 Import-InternalScript 'generator/pipeline/PipelineContext.ps1'
+Import-InternalScript 'generator/pipeline/PipelineStage.ps1'
+Import-InternalScript 'generator/pipeline/Pipeline.ps1'
 #endregion
 
 
