@@ -9,20 +9,61 @@ class ConsoleLogger {
         [LogEntry] $entry
     ) {
 
-        $color = switch ($entry.Level) {
-
-            ([LogLevel]::Trace)       { "DarkGray" }
-            ([LogLevel]::Debug)       { "Gray" }
-            ([LogLevel]::Information) { "White" }
-            ([LogLevel]::Warning)     { "Yellow" }
-            ([LogLevel]::Error)       { "Red" }
-            ([LogLevel]::Critical)    { "Magenta" }
-
-            default { "White" }
-
+        if ($null -eq $entry) {
+            return
         }
 
-        Write-Host $entry.ToString() -ForegroundColor $color
+        switch ($entry.Level) {
+
+            ([LogLevel]::Trace) {
+
+                Write-Verbose $entry.ToString()
+                break
+
+            }
+
+            ([LogLevel]::Debug) {
+
+                Write-Debug $entry.ToString()
+                break
+
+            }
+
+            ([LogLevel]::Information) {
+
+                Write-Host $entry.ToString()
+                break
+
+            }
+
+            ([LogLevel]::Warning) {
+
+                Write-Warning $entry.ToString()
+                break
+
+            }
+
+            ([LogLevel]::Error) {
+
+                Write-Error $entry.ToString()
+                break
+
+            }
+
+            ([LogLevel]::Critical) {
+
+                Write-Error $entry.ToString()
+                break
+
+            }
+
+            default {
+
+                Write-Host $entry.ToString()
+
+            }
+
+        }
 
     }
 
