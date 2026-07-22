@@ -118,11 +118,11 @@ Import-InternalScript 'generator/validators/TemplateValidator.ps1'
 
 
 #==============================================================================
-# Log
+# Logging
 #==============================================================================
 
 Import-InternalScript 'generator/logging/LogLevel.ps1'
-
+Import-InternalScript 'generator/logging/LogEntry.ps1'
 #endregion
 
 
