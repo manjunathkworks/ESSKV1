@@ -35,7 +35,7 @@ function Import-InternalScript {
 
     $filePath = Join-Path -Path $script:ModuleRoot -ChildPath $RelativePath
 
-    Write-Host "Loading: $RelativePath"
+    # Write-Host "Loading: $RelativePath"
 
     if (-not (Test-Path -LiteralPath $filePath)) {
         throw "Required module file not found: $RelativePath"
@@ -43,7 +43,7 @@ function Import-InternalScript {
 
     . $filePath
 
-    Write-Host "Loaded : $RelativePath"
+    # Write-Host "Loaded : $RelativePath"
 }
 
 
@@ -123,6 +123,7 @@ Import-InternalScript 'generator/validators/TemplateValidator.ps1'
 
 Import-InternalScript 'generator/logging/LogLevel.ps1'
 Import-InternalScript 'generator/logging/LogEntry.ps1'
+Import-InternalScript 'generator/logging/Logger.ps1'
 #endregion
 
 
