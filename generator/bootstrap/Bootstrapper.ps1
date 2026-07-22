@@ -30,7 +30,7 @@ class Bootstrapper {
         $context.TemplateName = ""
 
         $context.Environment = [RuntimeEnvironment]::Development
-        $context.GeneratorState = [GeneratorState]::Initializing
+        $context.GeneratorState = [GeneratorState]::Created
         $context.Version = [VersionInfo]::new(1, 0, 0)
 
         #
